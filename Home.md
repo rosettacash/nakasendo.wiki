@@ -16,7 +16,7 @@
 
 - [密钥](https://github.com/rosettacash/nakasendo/wiki/%E5%AF%86%E9%92%A5%E6%8C%87%E5%8D%97)
 - [密钥衍生，分割和分发](https://github.com/rosettacash/nakasendo/wiki/%E5%AF%86%E9%92%A5%E8%A1%8D%E7%94%9F%EF%BC%8C%E5%88%86%E5%89%B2%E4%B8%8E%E5%88%86%E5%8F%91%E6%8C%87%E5%8D%97)
-- [密码](https://github.com/rosettacash/nakasendo/wiki/%E5%AF%86%E7%A0%81%E5%A4%84%E7%90%86%E6%8C%87%E5%8D%97)
+- [秘密](https://github.com/rosettacash/nakasendo/wiki/%E7%A7%98%E5%AF%86%E5%A4%84%E7%90%86%E6%8C%87%E5%8D%97)
 
 ## API 参考
 
