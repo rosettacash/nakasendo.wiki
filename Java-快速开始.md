@@ -144,20 +144,20 @@ public class testapp {
 
     public static void main(String[] args) {
         try {
-             / *签名并验证消息* /
+             /* 签名并验证消息 */
 
-            //获取用于签名的任意消息
+            // 获取用于签名的任意消息
             //（此示例的内容不重要）
             final String message = "Sample message for signing";
 
-            //获取公钥和私钥
+            // 获取公钥和私钥
             Key key = KeyECSecp256k1.create();
             PubKey pubKey = key.getPubKey();
 
-            //使用我们的私钥对消息进行签名
+            // 使用我们的私钥对消息进行签名
             final byte[] signature = key.sign(message.getBytes());
 
-            //使用相应的公钥来验证签名的消息
+            // 使用相应的公钥来验证签名的消息
             if(pubKey.verify(message.getBytes(), signature)) {
                 System.out.println("Signature verified ok");
             }
