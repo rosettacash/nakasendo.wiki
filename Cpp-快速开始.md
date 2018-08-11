@@ -119,7 +119,7 @@ using namespace nakasendo::native;
 
 int main()
 {
-    / *签名并验证消息* /
+    /* 签名并验证消息 */
 
     //获取用于签名的任意消息
     //（此示例的内容不重要） 
