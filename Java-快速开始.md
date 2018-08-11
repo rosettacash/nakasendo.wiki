@@ -1,8 +1,8 @@
 nakasendo Java SDK 库包含一个 Java 实现，它充当 Wrapper，用于与本机 nakasendo SDK 进行通信。它允许 Java 应用程序与 nakasendo SDK 进行通信。本文档概述了如何在工作区中使用 Java 库（jar）文件，并在部署系统时使用库。
 
-# 准备工作
+## 准备工作
 
-## Linux
+### Linux
 
 Linux 版本的 SDK 需要先安装以下附加库/包才能用于构建任何应用程序：
 
@@ -24,13 +24,13 @@ Linux 版本的 SDK 需要先安装以下附加库/包才能用于构建任何�
 内核密钥环限制也需要增加。为此，您需要以 root 身份写入几个`/proc`文件，例如：
 
 ```
-  # echo 2500000 > /proc/sys/kernel/keys/maxbytes
-  # echo 25000 > /proc/sys/kernel/keys/maxkeys
+  ## echo 2500000 > /proc/sys/kernel/keys/maxbytes
+  ## echo 25000 > /proc/sys/kernel/keys/maxkeys
 ```
 
 或者，您可以编辑`/etc/sysctl.conf`以在重新启动后永久更改/ proc文件。
 
-## Windows
+### Windows
 
 Windows 版本的 SDK 需要先安装以下附加库/包，然后才能用于构建任何应用程序：
 
@@ -40,13 +40,13 @@ Windows 版本的 SDK 需要先安装以下附加库/包，然后才能用于构
 
 应用程序需要调用`Platform.create()`以初始化 JNI 环​​境。所述锁定存储器限制在内部设置为通过缺省值`Platform.create()`（如果默认大小不足以它可以通过改变`setLimit(long nLimit)`方法）。
 
-# 开始
+## 开始
 
 要开始使用，最好安装最新的 JDK 和 Maven。
 
-## 设置环境变量
+### 设置环境变量
 
-### Linux
+#### Linux
 
 修改LD_LIBRARY_PATH环境变量以包括本机库所在的目录。
 
@@ -54,19 +54,19 @@ Windows 版本的 SDK 需要先安装以下附加库/包，然后才能用于构
 
 要永久导出变量，请将其放入shell的配置文件脚本中（例如，在bash中，它可以是〜/.bash_profile，〜/.bashrc或〜/.profile文件）。
 
-### Windows
+#### Windows
 
 修改PATH环境变量以包括本机库所在的目录。
 
 在Windows 10中，您可以通过以下方式执行此操作：“控制面板” ->“系统和安全” ->“系统” ->“环境变量” ->“系统变量” ->“路径”
 
-## 从命令行构建
+### 从命令行构建
 
 一旦你在C：\nakasendoSDK\（或Linux上的/opt/nakasendoSDK）下安装软件包 - 建议导出java库，即C：\nakasendoSDK\java\nakasendo-1.0.0.jar（或/opt/Linux上的nakasendoSDK/java/nakasendo-1.0.0.jar）到您的maven存储库（本地或远程）。
 
 要导出nakasendo-1.0.0.jar，请运行以下maven命令：
 
-### 将jar部署到本地存储库
+#### 将jar部署到本地存储库
 ```
 mvn install:install-file
 -Dfile=nakasendo-1.0.0.jar
@@ -76,7 +76,7 @@ mvn install:install-file
 -Dpackaging=jar
 ```
 
-### 将jar部署到远程存储库
+#### 将jar部署到远程存储库
 ```
 mvn deploy:deploy-file
 -DgroupId=com.nakasendo.sdk
@@ -105,18 +105,18 @@ mvn clean install
 
 Nakasendo java 库将添加到项目依赖项中。
 
-## 从IDE构建
+### 从IDE构建
 
 如果您不想将 nakasendo jar 导出到存储库，则可以手动配置工作区。
 
-### 如果您正在使用Eclipse
+#### 如果您正在使用Eclipse
 您可以通过右键单击在Eclipse中添加jar
 
 1. 项目 ->构建路径 ->配置构建路径。
 2. 在“库”选项卡下，单击“添加JAR”或“添加外部JAR”
 3. 并选择 Nakasendo JAR 并单击“应用”。
 
-### 如果您使用的是IDEA IntelliJ
+#### 如果您使用的是IDEA IntelliJ
 
 在 IntelliJ IDEA 中添加外部 jar 的步骤：
 
@@ -126,7 +126,7 @@ Nakasendo java 库将添加到项目依赖项中。
 4. 依赖选项卡
 5. '+' -> JAR或目录
 
-# 一个非常简单的Java应用程序
+## 一个非常简单的Java应用程序
 
 一旦您有一个合适的环境设置并满足上面的构建要求，您就可以尝试使用SDK构建您的第一个简单应用程序。可以在`examples/java/testapp`目录中找到示例简单应用程序。此应用程序的来源也如下所示：
 
@@ -171,5 +171,5 @@ public class testapp {
 
 此应用程序仅演示如何使用公钥/私钥对签名和验证邮件。一旦构建并成功运行，它应该只打印`Signature verified ok`到命令行。
 
-# 更多文档
+## 更多文档
 有关使用SDK的更多详细信息，请参阅目录下的随附指南`doc/guides`和API接口参考`doc/api`。
