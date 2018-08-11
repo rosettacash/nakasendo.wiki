@@ -1,4 +1,4 @@
-# 获取 SDK
+## 获取 SDK
 
 SDK 打包为 Linux 的 tar 文件和 Windows 的可执行安装程序。有几个可用的软件包，您应该选择最适合您的操作系统和体系结构的软件包。
 
@@ -14,9 +14,9 @@ Windows 安装包是：
 - `NakasendoSDKRelease64.exe` ：64位构建。
 - `NakasendoSDKRelease32.exe` ：32位构建。
 
-# 安装 SDK
+## 安装 SDK
 
-## Linux 的
+### Linux 的
 
 获取先前获得的存档文件并将其解压缩到方便的位置。例如，如果您只想在本地试用 SDK ，则它可以是您的主目录，或者它可以是文件系统上的全局可访问位置，例如，`/opt`，如果您希望将其提供给多个用户。
 
@@ -37,7 +37,7 @@ $ tar -xzf nakasendo-cryptosdk-Release64-1.0.0-Ubuntu.tar.gz
 - `java`：Java API 文件。
 - `lib`：SDK库.so文件。
 
-## Windows
+### Windows
 
 获取先前获得的安装程序包并运行它。它将提取 SDK 文件并在其下安装`Program Files\nakasendo`。该文件夹包含以下子文件夹：
 
@@ -47,11 +47,11 @@ $ tar -xzf nakasendo-cryptosdk-Release64-1.0.0-Ubuntu.tar.gz
 - `java`：Java API文件。
 - `lib`：SDK库.dll文件。
 
-# 构建示例应用程序
+## 构建示例应用程序
 
-## 准备工作
+### 准备工作
 
-### Linux
+#### Linux
 
 Linux 版本的 SDK 需要一个 C++11 编译器（我们建议使用gcc版本6），并且在用于构建任何应用程序之前，需要安装以下附加库/包：
 
@@ -73,13 +73,13 @@ Linux 版本的 SDK 需要一个 C++11 编译器（我们建议使用gcc版本6�
 内核密钥环限制也需要增加。为此，您需要以root 身份写入几个`/proc`文件，例如：
 
 ```bash
-# echo 2500000 > /proc/sys/kernel/keys/maxbytes
-# echo 25000 > /proc/sys/kernel/keys/maxkeys
+## echo 2500000 > /proc/sys/kernel/keys/maxbytes
+## echo 25000 > /proc/sys/kernel/keys/maxkeys
 ```
 
 或者，您可以编辑`/etc/sysctl.conf`以在重新启动后永久更改 /proc 文件。
 
-### Windows
+#### Windows
 
 Windows 版本的 SDK 需要先安装以下附加库/包，然后才能用于构建任何应用程序：
 
@@ -87,7 +87,7 @@ Windows 版本的 SDK 需要先安装以下附加库/包，然后才能用于构
 - Boost 版本1.63或以上。
 - Java 版本1.8（仅当您希望使用Java API时）。
 
-## 构建要求
+### 构建要求
 
 无论你建立与您的应用程序`make`，`cmake`，`MS Visual Studio`或任何其他构建工具，还有，你必须采用一些共同的要求：
 
@@ -98,7 +98,7 @@ Windows 版本的 SDK 需要先安装以下附加库/包，然后才能用于构
   - boost_system 和 boost_thread。
   - `lib`目录中的nakasendo SDK库。
 
-## 一个非常简单的 C++ 应用程序
+### 一个非常简单的 C++ 应用程序
 
 一旦您有一个合适的环境设置并满足上面的构建要求，您就可以尝试使用SDK构建您的第一个简单应用程序。可以在`examples/c++/testapp`目录中找到示例简单应用程序，以及用于Linux的示例Makefile和用于Windows的Visual Studio项目/解决方案文件。
 
@@ -140,6 +140,6 @@ int main()
 
 此应用程序仅演示如何使用公钥/私钥对签名和验证邮件。一旦构建并成功运行，它应该只打印`Signature verified ok`到命令行。
 
-## 更多文档
+### 更多文档
 
 有关使用 SDK 的更多详细信息，请参阅目录下的随附指南`doc/guides`和 API 接口参考`doc/api`。
