@@ -20,7 +20,7 @@ Windows 安装包是：
 
 获取先前获得的存档文件并将其解压缩到方便的位置。例如，如果您只想在本地试用 SDK ，则它可以是您的主目录，或者它可以是文件系统上的全局可访问位置，例如，`/opt`，如果您希望将其提供给多个用户。
 
-```
+```bash
 ＃将存档复制到我的主目录 
 $ cp nakasendo-cryptosdk-Release64-1.0.0-Ubuntu.tar.gz ~ 
 $ cd  ~
@@ -72,7 +72,7 @@ Linux 版本的 SDK 需要一个 C++11 编译器（我们建议使用gcc版本6�
 
 内核密钥环限制也需要增加。为此，您需要以root 身份写入几个`/proc`文件，例如：
 
-```
+```bash
 # echo 2500000 > /proc/sys/kernel/keys/maxbytes
 # echo 25000 > /proc/sys/kernel/keys/maxkeys
 ```
@@ -106,7 +106,7 @@ Windows 版本的 SDK 需要先安装以下附加库/包，然后才能用于构
 
 此测试应用程序的源代码如下所示：
 
-```
+```cpp
 #include <iostream>
 #include <vector>
 
