@@ -7,8 +7,8 @@
 
 具体文档适用于以下语言：
 
-- [C ++](#Cpp 快速开始)
-- [Java](#Java 快速开始)
+- [C ++](https://github.com/rosettacash/nakasendo/wiki/Cpp-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
+- [Java](https://github.com/rosettacash/nakasendo/wiki/Java-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
 
 ## 指南
 
